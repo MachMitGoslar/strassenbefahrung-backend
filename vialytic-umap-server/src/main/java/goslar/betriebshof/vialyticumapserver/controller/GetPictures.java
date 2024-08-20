@@ -17,7 +17,7 @@ public class GetPictures {
     @GetMapping("/getPictures")
     public ArrayList<String> getPictures(@RequestParam(name = "id") int id, @RequestParam(name="selected")String selectedMap) {
         ArrayList<String> links= new ArrayList<>();
-        String csvFile = "C:\\Users\\nantke\\Documents\\MyProjects\\vialytic-umap-server\\src\\main\\java\\goslar\\betriebshof\\vialyticumapserver\\data\\csvFiles\\"+selectedMap+".csv" ;
+        String csvFile = "src/main/java/goslar/betriebshof/vialyticumapserver/data/csvFiles/"+selectedMap+".csv";
         CSVReader reader = null;
         try {
             reader = new CSVReader(new FileReader(csvFile));
