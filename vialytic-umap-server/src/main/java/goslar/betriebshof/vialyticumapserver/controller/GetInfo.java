@@ -10,13 +10,13 @@ import java.io.FileReader;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Objects;
 
 @RestController
 public class GetInfo {
     @GetMapping("/getInfo")
-    public String[] getPictures(@RequestParam(name = "id") int id, @RequestParam(name="selected")String selectedMap) {
+    public String[] getPictures(@RequestParam(name = "url") String link, @RequestParam(name="selected")String selectedMap) {
         String[] pictureInfo;
-        System.out.println(id);
         String csvFile = "src/main/java/goslar/betriebshof/vialyticumapserver/data/csvFiles/"+selectedMap+".csv";
         CSVReader reader = null;
         try {
@@ -24,10 +24,9 @@ public class GetInfo {
             String[] line;
             while ((line = reader.readNext()) != null) {
                 // Auslesen der Zeilen und Ausgabe der Daten
-                int pictureId= Integer.parseInt(line[0].split(";")[0]);
-                if (pictureId==id){
+                String pictureLink= line[0].split(";")[6];
+                if (Objects.equals(pictureLink, link)){
                     pictureInfo=(line[0].split(";"));
-                    System.out.println(Arrays.toString(pictureInfo));
                     return pictureInfo;
                 }
 
