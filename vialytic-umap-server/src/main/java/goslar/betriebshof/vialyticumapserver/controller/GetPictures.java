@@ -25,7 +25,7 @@ public class GetPictures {
                 // Auslesen der Zeilen und Ausgabe der Daten
                 int pictureId= Integer.parseInt(line[0].split(";")[0]);
                 if(pictureId<=id+100 && pictureId>= id){
-                    links.addFirst(line[0].split(";")[6]);
+                    links.add(line[0].split(";")[3]);
                 }
 
             }

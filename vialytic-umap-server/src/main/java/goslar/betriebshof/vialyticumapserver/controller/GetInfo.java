@@ -8,8 +8,6 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.io.FileReader;
 import java.io.IOException;
-import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Objects;
 
 @RestController
@@ -24,7 +22,7 @@ public class GetInfo {
             String[] line;
             while ((line = reader.readNext()) != null) {
                 // Auslesen der Zeilen und Ausgabe der Daten
-                String pictureLink= line[0].split(";")[6];
+                String pictureLink= line[0].split(";")[3];
                 if (Objects.equals(pictureLink, link)){
                     pictureInfo=(line[0].split(";"));
                     return pictureInfo;
