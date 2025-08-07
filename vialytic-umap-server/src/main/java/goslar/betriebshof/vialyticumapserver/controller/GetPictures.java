@@ -6,41 +6,45 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-import java.io.FileReader;
-import java.io.IOException;
+import java.io.*;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
-
 
 @RestController
 public class GetPictures {
-    @GetMapping("/getPictures")
-    public ArrayList<String> getPictures(@RequestParam(name = "id") int id, @RequestParam(name="selected")String selectedMap) {
-        ArrayList<String> links= new ArrayList<>();
-        String csvFile = "src/main/java/goslar/betriebshof/vialyticumapserver/data/csvFiles/"+selectedMap+".csv";
-        CSVReader reader = null;
-        try {
-            reader = new CSVReader(new FileReader(csvFile));
+
+    @GetMapping("/api/getPictures")
+    public ArrayList<String> getPictures(@RequestParam(name = "id") int id,
+                                         @RequestParam(name = "selected") String selectedMap) {
+
+        ArrayList<String> links = new ArrayList<>();
+        String resourcePath = String.format("csvFiles/%s.csv", selectedMap);
+
+        try (
+                InputStream input = getClass().getClassLoader().getResourceAsStream(resourcePath);
+                InputStreamReader streamReader = new InputStreamReader(input, StandardCharsets.UTF_8);
+                CSVReader reader = new CSVReader(streamReader)
+        ) {
+            if (input == null) {
+                throw new FileNotFoundException("Resource '" + resourcePath + "' not found");
+            }
+
             String[] line;
             while ((line = reader.readNext()) != null) {
-                // Auslesen der Zeilen und Ausgabe der Daten
-                int pictureId= Integer.parseInt(line[0].split(";")[0]);
-                if(pictureId<=id+100 && pictureId>= id){
-                    links.addFirst(line[0].split(";")[6]);
+                String[] parts = line[0].split(";");
+                int pictureId = Integer.parseInt(parts[0]);
+                if (pictureId >= id && pictureId <= id + 100) {
+                    if (parts.length > 3) {
+                        links.add(parts[3]);
+                    }
                 }
+            }
 
-            }
-        } catch (IOException e) {
+        } catch (IOException | CsvValidationException e) {
             e.printStackTrace();
-        } catch (CsvValidationException e) {
-            throw new RuntimeException(e);
-        } finally {
-            try {
-                if (reader != null) reader.close();
-            } catch (IOException e) {
-                e.printStackTrace();
-            }
+            // optional: Logging / Fehlerbehandlung ergänzen
         }
-        return links ;
+
+        return links;
     }
 }
-
