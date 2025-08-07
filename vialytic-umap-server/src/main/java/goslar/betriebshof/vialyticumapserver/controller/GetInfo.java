@@ -12,7 +12,7 @@ import java.util.Objects;
 
 @RestController
 public class GetInfo {
-    @GetMapping("/getInfo")
+    @GetMapping("/api/getInfo")
     public String[] getPictures(@RequestParam(name = "url") String link, @RequestParam(name="selected")String selectedMap) {
         String[] pictureInfo;
         String csvFile = "src/main/java/goslar/betriebshof/vialyticumapserver/data/csvFiles/"+selectedMap+".csv";
